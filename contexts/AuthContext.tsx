@@ -100,12 +100,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       return
     }
 
+    let response: Response
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/profile/`, {
+      response = await fetch(`${API_BASE_URL}/auth/profile/`, {
         headers: {
           Authorization: `Bearer ${authToken}`,
         },
       })
+    } catch (error) {
+      // Backend unreachable (offline, not running, CORS). Keep the stored
+      // session so the user isn't logged out by a temporary network problem.
+      console.warn('Profile fetch skipped, API unreachable:', error)
+      return
+    }
+
+    try {
       const data = await response.json().catch(() => null)
 
       if (!response.ok || !data) {
@@ -114,7 +123,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       setUser(data)
     } catch (error) {
-      console.error('Profile fetch failed:', error)
+      console.warn('Profile fetch failed, clearing session:', error)
       clearSession()
     }
   }, [accessToken, clearSession])

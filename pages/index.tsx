@@ -1,6 +1,8 @@
 import Head from 'next/head'
 import Hero from '@/components/home/Hero'
 import Mission from '@/components/home/Mission'
+import OurAbc from '@/components/home/OurAbc'
+import JoinFamily from '@/components/home/JoinFamily'
 import ThreePillars from '@/components/home/ThreePillars'
 import SilentEcho from '@/components/home/SilentEcho'
 import MemberBenefits from '@/components/home/MemberBenefits'
@@ -18,6 +20,8 @@ export default function Home() {
       </Head>
       <Hero />
       <Mission />
+      <OurAbc />
+      <JoinFamily />
       <ThreePillars />
       <SilentEcho />
       <MemberBenefits />

@@ -1,5 +1,13 @@
 import Link from 'next/link'
 
+const socialLinks = [
+  { label: 'aibow.fi', href: 'https://aibow.fi' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/aibowave/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/share/1AN6Hk7ugp/?mibextid=wwXIfr' },
+  { label: 'Instagram', href: 'https://www.instagram.com/aibow.fi/' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@aibowfi' },
+]
+
 const Footer = () => {
   return (
     <footer className="bg-white border-t border-border py-12 px-8">
@@ -32,6 +40,21 @@ const Footer = () => {
               <li><a href="mailto:owave@aibow.fi" className="hover:text-primary">owave@aibow.fi</a></li>
               <li><a href="mailto:imbeacon@aibow.fi" className="hover:text-primary">imbeacon@aibow.fi</a></li>
             </ul>
+            <p className="text-sm text-muted-foreground mt-4">
+              {socialLinks.map((link, index) => (
+                <span key={link.label}>
+                  {index > 0 && ' · '}
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary"
+                  >
+                    {link.label}
+                  </a>
+                </span>
+              ))}
+            </p>
           </div>
         </div>
         
