@@ -56,14 +56,12 @@ const Hero = () => {
             A cross-cultural creative ecosystem that bridges Europe and Asia, empowering artists, entrepreneurs, and communities through meaningful cultural exchange and artistic expression.
           </p>
           <div className="flex gap-4 mt-4">
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLScEvcfe5BNFWVr6vg0ldzbStIkgqnJOrhkrKpQEqSTIzxwMsA/viewform"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block bg-accent hover:bg-accent-dark text-white px-8 py-4 rounded-lg font-semibold transition-all hover:-translate-y-0.5"
-            >
-              Register
-            </a>
+            <button className="bg-accent hover:bg-accent-dark text-white px-8 py-4 rounded-lg font-semibold transition-all hover:-translate-y-0.5">
+              Explore Silent Echo
+            </button>
+            <button className="bg-transparent hover:bg-white hover:text-gray-800 text-white border-2 border-white px-8 py-4 rounded-lg font-semibold transition-all">
+              Become a Beacon
+            </button>
           </div>
         </div>
         <div className="flex justify-center items-center">
