@@ -38,8 +38,11 @@ const Hero = () => {
             <div className="text-6xl font-bold text-accent">Beacon O Wave</div>
           </div>
           <p className="text-xl leading-relaxed text-gray-300">
-            A cross-cultural creative ecosystem that bridges Europe and Asia, empowering artists, entrepreneurs, and communities through meaningful cultural exchange and artistic expression.
+            AIBOW is a Finnish creative company that brings people from all cultures together through music, stories and connection.
           </p>
+          {/* Previous hero text, kept so it can be restored:
+            A cross-cultural creative ecosystem that bridges Europe and Asia, empowering artists, entrepreneurs, and communities through meaningful cultural exchange and artistic expression.
+          */}
           <div className="flex gap-4 mt-4">
             <button className="bg-accent hover:bg-accent-dark text-white px-8 py-4 rounded-lg font-semibold transition-all hover:-translate-y-0.5">
               Explore Silent Echo

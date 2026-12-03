@@ -9,6 +9,9 @@ import AuthModal from '@/components/auth/AuthModal'
 import { useAuth } from '@/contexts/AuthContext'
 import { useCartStore } from '@/store/cartStore'
 
+// Marketplace and cart stay in the menu code, but are hidden until we turn this on.
+const SHOW_MARKETPLACE_AND_CART = false
+
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [authModalMode, setAuthModalMode] = useState<'login' | 'signup' | null>(null)
@@ -111,6 +114,7 @@ const Header = () => {
           )}
           </div>
 
+          {SHOW_MARKETPLACE_AND_CART && (
           <div className="flex items-center gap-1 rounded-full border border-gray-100 bg-white px-1.5 py-1">
 
           <Link
@@ -136,6 +140,7 @@ const Header = () => {
             )}
           </Link>
           </div>
+          )}
 
           {!isAuthenticated ? (
             <div className="flex items-center gap-2">
@@ -265,6 +270,8 @@ const Header = () => {
               </>
             )}
 
+            {SHOW_MARKETPLACE_AND_CART && (
+              <>
             <Link
               href="/cart"
               className="mx-2 px-4 py-2.5 text-gray-700 font-medium hover:bg-gray-50 hover:text-primary rounded-xl transition-colors flex items-center gap-2"
@@ -282,6 +289,8 @@ const Header = () => {
               <Store className="w-4 h-4" />
               Marketplace
             </Link>
+              </>
+            )}
 
             {!isAuthenticated ? (
               <div className="flex flex-col gap-3 px-4 mt-3">

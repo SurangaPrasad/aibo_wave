@@ -6,7 +6,8 @@ import JoinFamily from '@/components/home/JoinFamily'
 import ThreePillars from '@/components/home/ThreePillars'
 import SilentEcho from '@/components/home/SilentEcho'
 import MemberBenefits from '@/components/home/MemberBenefits'
-import PricingTiers from '@/components/home/PricingTiers'
+// Membership tiers are hidden for now. Import stays here so the section can be restored.
+// import PricingTiers from '@/components/home/PricingTiers'
 import CallToAction from '@/components/home/CallToAction'
 
 export default function Home() {
@@ -25,7 +26,9 @@ export default function Home() {
       <ThreePillars />
       <SilentEcho />
       <MemberBenefits />
+      {/* Membership tiers hidden for now.
       <PricingTiers />
+      */}
       <CallToAction />
     </>
   )

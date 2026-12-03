@@ -22,7 +22,9 @@ const Footer = () => {
           <div>
             <h4 className="font-bold mb-4">Platform</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
+              {/* Marketplace hidden for now.
               <li><Link href="/" className="hover:text-primary">Marketplace</Link></li>
+              */}
               <li><Link href="/events" className="hover:text-primary">Events</Link></li>
               <li><Link href="/societies" className="hover:text-primary">Societies</Link></li>
             </ul>

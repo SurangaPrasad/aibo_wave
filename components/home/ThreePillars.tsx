@@ -13,8 +13,11 @@ export default function ThreePillars() {
           </div>
           <h3 className="text-2xl font-bold mb-4">Global Marketplace</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed flex-grow text-gray-600">
-            Access to 500,000+ buyers across Europe and Asia. Sell physical and digital products with 85% revenue retention—far better than traditional galleries or platforms.
+            Sell physical and digital products across Europe and Asia—far better than traditional galleries or platforms.
           </p>
+          {/* Previous copy, kept so the figures can be restored:
+            Access to 500,000+ buyers across Europe and Asia. Sell physical and digital products with 85% revenue retention—far better than traditional galleries or platforms.
+          */}
           <ul className="mt-4 space-y-3 text-muted-foreground text-gray-600">
             <li>✓ Art, music, books, merchandise</li>
             <li>✓ Digital content & services</li>
