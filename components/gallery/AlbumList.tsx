@@ -33,13 +33,29 @@ function AlbumCard({ album, onOpen }: { album: Album; onOpen: (album: Album) => 
   const [coverLoaded, setCoverLoaded] = useState(false)
 
   useEffect(() => {
+    if (album.localDir) {
+      fetch(`${album.localDir}/manifest.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error('listing failed')
+          return res.json() as Promise<string[]>
+        })
+        .then((files) => {
+          setCount(files.length)
+          setCover(files[0] ? `${album.localDir}/${files[0]}` : '')
+        })
+        .catch(() => {})
+      return
+    }
+
+    if (!album.s3Prefix) return
+
     fetchAlbumMeta(album.s3Prefix)
       .then(({ cover, count }) => {
         setCover(cover)
         setCount(count)
       })
       .catch(() => {})
-  }, [album.s3Prefix])
+  }, [album.localDir, album.s3Prefix])
 
   return (
     <div

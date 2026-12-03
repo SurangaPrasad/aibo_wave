@@ -3,9 +3,7 @@
 import { useState, useEffect } from 'react'
 import Carousel from '@/components/Carousel'
 
-const S3_BASE = 'https://aibo-wave.s3.eu-north-1.amazonaws.com'
-const S3_PREFIX = 'carousel/'
-const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif']
+const LOCAL_GALLERY = '/gallery/silent-echo'
 const FALLBACK_IMAGES = [
   '/gallery-1.jpeg',
   '/gallery-2.jpeg',
@@ -14,31 +12,18 @@ const FALLBACK_IMAGES = [
   '/gallery-5.jpeg',
 ]
 
-function isImageKey(key: string) {
-  const ext = key.split('.').pop()?.toLowerCase() ?? ''
-  return IMAGE_EXTENSIONS.includes(ext)
-}
-
-async function fetchFirst5(): Promise<string[]> {
-  const res = await fetch(
-    `${S3_BASE}/?list-type=2&prefix=${encodeURIComponent(S3_PREFIX)}&max-keys=20`
-  )
+async function fetchLocalCarousel(): Promise<string[]> {
+  const res = await fetch(`${LOCAL_GALLERY}/manifest.json`)
   if (!res.ok) throw new Error('failed')
-  const text = await res.text()
-  const parser = new DOMParser()
-  const xml = parser.parseFromString(text, 'application/xml')
-  return Array.from(xml.querySelectorAll('Contents Key'))
-    .map((el) => el.textContent ?? '')
-    .filter(isImageKey)
-    .slice(0, 5)
-    .map((key) => `${S3_BASE}/${key}`)
+  const files = (await res.json()) as string[]
+  return files.slice(0, 5).map((file) => `${LOCAL_GALLERY}/${file}`)
 }
 
 const Hero = () => {
   const [carouselImages, setCarouselImages] = useState<string[]>(FALLBACK_IMAGES)
 
   useEffect(() => {
-    fetchFirst5()
+    fetchLocalCarousel()
       .then((imgs) => { if (imgs.length > 0) setCarouselImages(imgs) })
       .catch(() => { /* keep fallback */ })
   }, [])

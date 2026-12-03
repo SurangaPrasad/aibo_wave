@@ -67,7 +67,20 @@ function GalleryCard({
   )
 }
 
-export default function GalleryGrid({ prefix = 'public/gallery' }: { prefix?: string }) {
+async function fetchLocalImages(localDir: string): Promise<string[]> {
+  const res = await fetch(`${localDir}/manifest.json`)
+  if (!res.ok) throw new Error('Failed to load local gallery')
+  const files = (await res.json()) as string[]
+  return files.map((file) => `${localDir}/${file}`)
+}
+
+export default function GalleryGrid({
+  prefix,
+  localDir,
+}: {
+  prefix?: string
+  localDir?: string
+}) {
   const [allImages, setAllImages] = useState<string[]>([])
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [initialLoading, setInitialLoading] = useState(true)
@@ -80,11 +93,14 @@ export default function GalleryGrid({ prefix = 'public/gallery' }: { prefix?: st
     setVisibleCount(PAGE_SIZE)
     setInitialLoading(true)
     setError(null)
-    fetchGalleryImages(prefix)
+    const load = localDir
+      ? fetchLocalImages(localDir)
+      : fetchGalleryImages(prefix ?? 'public/gallery')
+    load
       .then(setAllImages)
       .catch((err) => setError(err.message))
       .finally(() => setInitialLoading(false))
-  }, [prefix])
+  }, [prefix, localDir])
 
   // Infinite scroll: when sentinel enters viewport, reveal next PAGE_SIZE images
   useEffect(() => {
